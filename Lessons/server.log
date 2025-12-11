@@ -1,0 +1,316 @@
+exe d:/my-project/decorators.py
+Функция  'long_running_function' выполнилась за 5.0003858000272885 секунд(ы)
+Результат функции: готово
+PS D:\my-project> & C:/Users/Vladimir/AppData/Local/Programs/Python/Python313/python.exe d:/my-project/decor_param.py
+Traceback (most recent call last):
+  File "d:\my-project\decor_param.py", line 20, in <module>
+    @retry(n=4)
+     ~~~~~^^^^^
+  File "d:\my-project\decor_param.py", line 4, in retry
+          ^
+UnboundLocalError: cannot access local variable 'i' where it is not associated with a value
+PS D:\my-project> & C:/Users/Vladimir/AppData/Local/Programs/Python/Python313/python.exe d:/my-project/decor_param.py
+    break
+    ^^^^^
+SyntaxError: 'break' outside loop
+PS D:\my-project> & C:/Users/Vladimir/AppData/Local/Programs/Python/Python313/python.exe d:/my-project/decor_param.py
+Traceback (most recent call last):
+  File "d:\my-project\decor_param.py", line 13, in wrapper
+    result = func()
+  File "d:\my-project\decor_param.py", line 30, in unstable_function
+    raise ValueError("random error")
+ValueError: random error
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "d:\my-project\decor_param.py", line 33, in <module>
+    print(unstable_function())
+          ~~~~~~~~~~~~~~~~~^^
+  File "d:\my-project\decor_param.py", line 15, in wrapper
+                                     ^^^^^^
+UnboundLocalError: cannot access local variable 'result' where it is not associated with a value
+PS D:\my-project> & C:/Users/Vladimir/AppData/Local/Programs/Python/Python313/python.exe d:/my-project/decor_param.py
+Traceback (most recent call last):
+  File "d:\my-project\decor_param.py", line 13, in wrapper
+    result = func()
+  File "d:\my-project\decor_param.py", line 30, in unstable_function
+    raise ValueError("random error")
+ValueError: random error
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "d:\my-project\decor_param.py", line 33, in <module>
+    print(unstable_function())
+          ~~~~~~~~~~~~~~~~~^^
+  File "d:\my-project\decor_param.py", line 15, in wrapper
+    print(f"Попытка {i} не удалась: {result.__name__}")
+                                     ^^^^^^
+UnboundLocalError: cannot access local variable 'result' where it is not associated with a value
+PS D:\my-project> & C:/Users/Vladimir/AppData/Local/Programs/Python/Python313/python.exe d:/my-project/decor_param.py
+  File "d:\my-project\decor_param.py", line 23
+    return decorator
+                    ^
+IndentationError: unindent does not match any outer indentation level
+PS D:\my-project> & C:/Users/Vladimir/AppData/Local/Programs/Python/Python313/python.exe d:/my-project/decor_param.py
+Good!
+Good!
+PS D:\my-project> & C:/Users/Vladimir/AppData/Local/Programs/Python/Python313/python.exe d:/my-project/decor_param.py
+  File "d:\my-project\decor_param.py", line 14, in wrapper
+    result = func(*args, **kwargs)
+  File "d:\my-project\decor_param.py", line 30, in unstable_function
+ValueError: random error
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "d:\my-project\decor_param.py", line 33, in <module>
+    print(unstable_function())
+          ~~~~~~~~~~~~~~~~~^^
+  File "d:\my-project\decor_param.py", line 16, in wrapper
+    print(f"Попытка {i} не удалась: {result}")
+                                     ^^^^^^
+UnboundLocalError: cannot access local variable 'result' where it is not associated with a value
+PS D:\my-project> & C:/Users/Vladimir/AppData/Local/Programs/Python/Python313/python.exe d:/my-project/decor_param.py
+Good!
+Good!
+PS D:\my-project> & C:/Users/Vladimir/AppData/Local/Programs/Python/Python313/python.exe d:/my-project/decor_param.py
+  File "d:\my-project\decor_param.py", line 14, in wrapper
+    result = func(*args, **kwargs)
+  File "d:\my-project\decor_param.py", line 30, in unstable_function
+ValueError: random error
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "d:\my-project\decor_param.py", line 33, in <module>
+    print(unstable_function())
+          ~~~~~~~~~~~~~~~~~^^
+  File "d:\my-project\decor_param.py", line 16, in wrapper
+    print(f"Попытка {i} не удалась: {result}")
+                                     ^^^^^^
+UnboundLocalError: cannot access local variable 'result' where it is not associated with a value
+PS D:\my-project> & C:/Users/Vladimir/AppData/Local/Programs/Python/Python313/python.exe d:/my-project/decor_param.py
+Попытка 1 не удалась
+PS D:\my-project> & C:/Users/Vladimir/AppData/Local/Programs/Python/Python313/python.exe d:/my-project/decor_param.py
+Попытка 1 не удалась
+Попытка 2 не удалась
+Попытка 3 не удалась
+Попытка 4 не удалась
+Traceback (most recent call last):
+  File "d:\my-project\decor_param.py", line 30, in <module>
+    print(unstable_function())
+          ~~~~~~~~~~~~~~~~~^^
+  File "d:\my-project\decor_param.py", line 17, in wrapper
+    raise last_exception
+  File "d:\my-project\decor_param.py", line 12, in wrapper
+    result = func(*args, **kwargs)
+  File "d:\my-project\decor_param.py", line 27, in unstable_function
+    raise ValueError("random error")
+PS D:\my-project> & C:/Users/Vladimir/AppData/Local/Programs/Python/Python313/python.exe d:/my-project/decor_param.py
+Попытка 1 не удалась
+Попытка 3 не удалась
+Попытка 4 не удалась
+Traceback (most recent call last):
+  File "d:\my-project\decor_param.py", line 31, in <module>
+    print(unstable_function())
+          ~~~~~~~~~~~~~~~~~^^
+  File "d:\my-project\decor_param.py", line 17, in wrapper
+    raise last_exception
+  File "d:\my-project\decor_param.py", line 12, in wrapper
+    result = func(*args, **kwargs)
+  File "d:\my-project\decor_param.py", line 27, in unstable_function
+    raise ValueError("random error")
+ValueError: random error
+PS D:\my-project> & C:/Users/Vladimir/AppData/Local/Programs/Python/Python313/python.exe d:/my-project/decor_param.py
+Попытка 1 не удалась
+PS D:\my-project> & C:/Users/Vladimir/AppData/Local/Programs/Python/Python313/python.exe d:/my-project/decor_param.py
+Попытка 2 не удалась
+Попытка 3 не удалась
+Traceback (most recent call last):
+  File "d:\my-project\decor_param.py", line 31, in <module>
+    print(unstable_function())
+  File "d:\my-project\decor_param.py", line 17, in wrapper
+    raise last_exception
+    result = func(*args, **kwargs)
+  File "d:\my-project\decor_param.py", line 27, in unstable_function
+    raise ValueError("random error")
+ValueError: random error
+PS D:\my-project> & C:/Users/Vladimir/AppData/Local/Programs/Python/Python313/python.Good!
+PS D:\my-project> & C:/Users/Vladimir/AppData/Local/Programs/Python/Python313/python.exe d:/my-project/decor_param.py
+PS D:\my-project> & C:/Users/Vladimir/AppData/Local/Programs/Python/Python313/python.exe d:/my-project/decor_param.py
+Попытка 1 не удалась
+PS D:\my-project> & C:/Users/Vladimir/AppData/Local/Programs/Python/Python313/python.exe d:/my-project/decor_param.py
+PS D:\my-project> & C:/Users/Vladimir/AppData/Local/Programs/Python/Python313/python.exe d:/my-project/decor_param.py
+Попытка 2 не удалась
+Попытка 3 не удалась
+Good!
+PS D:\my-project> & C:/Users/Vladimir/AppData/Local/Programs/Python/Python313/python.exe d:/my-project/decor_param.py
+Попытка 1 не удалась
+Good!
+PS D:\my-project> & C:/Users/Vladimir/AppData/Local/Programs/Python/Python313/python.exe d:/my-project/decor_param.py
+Попытка 1 не удалась
+Good!
+PS D:\my-project> & C:/Users/Vladimir/AppData/Local/Programs/Python/Python313/python.exe d:/my-project/decor_param.py
+Good!
+PS D:\my-project> & C:/Users/Vladimir/AppData/Local/Programs/Python/Python313/python.exe d:/my-project/decor_param.py
+PS D:\my-project> & C:/Users/Vladimir/AppData/Local/Programs/Python/Python313/python.exe d:/my-project/decor_param.py
+Попытка 2 не удалась
+Попытка 3 не удалась
+Попытка 4 не удалась
+Traceback (most recent call last):
+  File "d:\my-project\decor_param.py", line 31, in <module>
+    print(unstable_function())
+          ~~~~~~~~~~~~~~~~~^^
+  File "d:\my-project\decor_param.py", line 17, in wrapper
+    raise last_exception
+  File "d:\my-project\decor_param.py", line 12, in wrapper
+    result = func(*args, **kwargs)
+  File "d:\my-project\decor_param.py", line 27, in unstable_function
+ValueError: random error
+PS D:\my-project> & C:/Users/Vladimir/AppData/Local/Programs/Python/Python313/python.Good!
+PS D:\my-project> & C:/Users/Vladimir/AppData/Local/Programs/Python/Python313/python.Попытка 1 не удалась
+Попытка 2 не удалась
+Попытка 4 не удалась
+Попытка 5 не удалась
+Попытка 6 не удалась
+Попытка 7 не удалась
+Попытка 8 не удалась
+Попытка 10 не удалась
+Good!
+PS D:\my-project> & C:/Users/Vladimir/AppData/Local/Programs/Python/Python313/python.exe d:/my-project/decor_param.py
+PS D:\my-project> & C:/Users/Vladimir/AppData/Local/Programs/Python/Python313/python.exe d:/my-project/decor_param.py
+Good!
+exe d:/my-project/decor_param.py
+Good!
+PS D:\my-project> & C:/Users/Vladimir/AppData/Local/Programs/Python/Python313/python.exe d:/my-project/decor_param.py
+Попытка 1 не удалась
+Попытка 2 не удалась
+Good!
+PS D:\my-project> & C:/Users/Vladimir/AppData/Local/Programs/Python/Python313/python.exe d:/my-project/decor_param.py
+Попытка 2 не удалась
+Good!
+PS D:\my-project> & C:/Users/Vladimir/AppData/Local/Programs/Python/Python313/python.exe d:/my-project/decor_param.py
+Попытка 1 не удалась
+PS D:\my-project> & C:/Users/Vladimir/AppData/Local/Programs/Python/Python313/python.exe d:/my-project/decor_param.py
+Попытка 1 не удалась
+Попытка 2 не удалась
+Попытка 4 не удалась
+Good!
+PS D:\my-project> & C:/Users/Vladimir/AppData/Local/Programs/Python/Python313/python.exe d:/my-project/decor_param.py
+Good!
+PS D:\my-project> & C:/Users/Vladimir/AppData/Local/Programs/Python/Python313/python.Попытка 1 не удалась
+Попытка 2 не удалась
+Good!
+PS D:\my-project> & C:/Users/Vladimir/AppData/Local/Programs/Python/Python313/python.Попытка 1 не удалась
+Попытка 2 не удалась
+Good!
+PS D:\my-project> & C:/Users/Vladimir/AppData/Local/Programs/Python/Python313/python.Попытка 1 не удалась
+Попытка 2 не удалась
+Good!
+PS D:\my-project> & C:/Users/Vladimir/AppData/Local/Programs/Python/Python313/python.Good!
+PS D:\my-project> & C:/Users/Vladimir/AppData/Local/Programs/Python/Python313/python.Good!
+PS D:\my-project> & C:/Users/Vladimir/AppData/Local/Programs/Python/Python313/python.Good!
+PS D:\my-project> & C:/Users/Vladimir/AppData/Local/Programs/Python/Python313/python.exe d:/my-project/decor_param.py
+Попытка 1 не удалась
+Попытка 2 не удалась
+PS D:\my-project> & C:/Users/Vladimir/AppData/Local/Programs/Python/Python313/python.exe d:/my-project/decor_param.py
+Попытка 1 не удалась
+Попытка 2 не удалась
+PS D:\my-project> & C:/Users/Vladimir/AppData/Local/Programs/Python/Python313/python.exe d:/my-project/decor_param.py
+Good!
+PS D:\my-project> & C:/Users/Vladimir/AppData/Local/Programs/Python/Python313/python.exe d:/my-project/decor_param.py
+Good!
+PS D:\my-project> & C:/Users/Vladimir/AppData/Local/Programs/Python/Python313/python.exe d:/my-project/decor_param.py
+Попытка 1 не удалась
+Попытка 3 не удалась
+Good!
+PS D:\my-project> & C:/Users/Vladimir/AppData/Local/Programs/Python/Python313/python.exe d:/my-project/decor_param.py
+Попытка 1 не удалась
+Good!
+PS D:\my-project> & C:/Users/Vladimir/AppData/Local/Programs/Python/Python313/python.Попытка 1 не удалась
+Попытка 2 не удалась
+Попытка 4 не удалась
+Попытка 5 не удалась
+Попытка 6 не удалась
+Попытка 7 не удалась
+Good!
+PS D:\my-project> & C:/Users/Vladimir/AppData/Local/Programs/Python/Python313/python.exe d:/my-project/decor_param.py
+Попытка 1 не удалась
+Попытка 2 не удалась
+Попытка 3 не удалась
+PS D:\my-project> & C:/Users/Vladimir/AppData/Local/Programs/Python/Python313/python.exe d:/my-project/decor_param.py
+Good!
+PS D:\my-project> & C:/Users/Vladimir/AppData/Local/Programs/Python/Python313/python.exe d:/my-project/decor_param.py
+Good!
+exe d:/my-project/decor_param.py
+Попытка 1 не удалась
+Попытка 2 не удалась
+Попытка 3 не удалась
+Попытка 4 не удалась
+Попытка 5 не удалась
+Попытка 6 не удалась
+Попытка 7 не удалась
+Good!
+PS D:\my-project> & C:/Users/Vladimir/AppData/Local/Programs/Python/Python313/python.exe d:/my-project/decor_param.py
+Попытка 1 не удалась
+Попытка 2 не удалась
+Попытка 3 не удалась
+Попытка 4 не удалась
+Good!
+exe d:/my-project/decor_param.py
+Попытка 1 не удалась
+Попытка 2 не удалась
+Попытка 3 не удалась
+Попытка 4 не удалась
+Попытка 6 не удалась
+Good!
+exe d:/my-project/decor_param.py
+Попытка 1 не удалась
+Попытка 2 не удалась
+Попытка 3 не удалась
+Попытка 5 не удалась
+Попытка 6 не удалась
+Good!
+PS D:\my-project> & C:/Users/Vladimir/AppData/Local/Programs/Python/Python313/python.exe d:/my-project/decor_param.py
+Попытка 1 не удалась
+Попытка 3 не удалась
+Good!
+PS D:\my-project> & C:/Users/Vladimir/AppData/Local/Programs/Python/Python313/python.exe d:/my-project/decor_param.py
+Good!
+exe d:/my-project/decor_param.py
+Попытка 1 не удалась
+Good!
+PS D:\my-project> & C:/Users/Vladimir/AppData/Local/Programs/Python/Python313/python.exe d:/my-project/decor_param.py
+Попытка 1 не удалась
+Попытка 2 не удалась
+Попытка 4 не удалась
+Good!
+PS D:\my-project> & C:/Users/Vladimir/AppData/Local/Programs/Python/Python313/python.exe d:/my-project/decor_param.py
+Попытка 1 не удалась
+Попытка 2 не удалась
+Попытка 3 не удалась
+Good!
+PS D:\my-project> & C:/Users/Vladimir/AppData/Local/Programs/Python/Python313/python.exe d:/my-project/decor_param.py
+Good!
+PS D:\my-project> & C:/Users/Vladimir/AppData/Local/Programs/Python/Python313/python.exe d:/my-project/decor_param.py
+Попытка 1 не удалась
+Попытка 2 не удалась
+Good!
+PS D:\my-project> & C:/Users/Vladimir/AppData/Local/Programs/Python/Python313/python.exe d:/my-project/decor_param.py
+Попытка 1 не удалась
+Попытка 2 не удалась
+Попытка 3 не удалась
+Traceback (most recent call last):
+  File "d:\my-project\decor_param.py", line 31, in <module>
+    print(unstable_function())
+          ~~~~~~~~~~~~~~~~~^^
+  File "d:\my-project\decor_param.py", line 17, in wrapper
+    raise last_exception
+  File "d:\my-project\decor_param.py", line 12, in wrapper
+    result = func(*args, **kwargs)
+  File "d:\my-project\decor_param.py", line 27, in unstable_function
+    raise ValueError("random error")
+ValueError: random error
+PS D:\my-project> & C:/Users/Vladimir/AppData/Local/Programs/Python/Python313/python.exe d:/my-project/fibonacci.py

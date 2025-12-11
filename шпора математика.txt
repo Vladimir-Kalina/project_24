@@ -1,0 +1,239 @@
+ 🧮 ШПАРГАЛКА MATHEMATICS
+
+## 📥 **Импорт математических модулей**
+```python
+import math
+import random
+import statistics
+import numpy as np  # pip install numpy
+```
+
+## 🔢 **Базовые операции**
+```python
+# Арифметика
+x + y          # Сложение
+x - y          # Вычитание  
+x * y          # Умножение
+x / y          # Деление (float)
+x // y         # Целочисленное деление
+x % y          # Остаток от деления
+x ** y         # Возведение в степень
+abs(x)         # Модуль числа
+```
+
+## 🎯 **Функции модуля math**
+
+### Округление:
+```python
+math.ceil(3.2)     # 4 (вверх)
+math.floor(3.8)    # 3 (вниз)
+math.trunc(3.8)    # 3 (отбрасывание дробной части)
+round(3.14159, 2)  # 3.14 (округление)
+```
+
+### Степени и корни:
+```python
+math.sqrt(25)      # 5.0 (квадратный корень)
+math.pow(2, 3)     # 8.0 (2³)
+math.exp(1)        # 2.718... (e¹)
+math.log(100)      # 4.605... (натуральный логарифм)
+math.log10(100)    # 2.0 (десятичный логарифм)
+```
+
+### Тригонометрия:
+```python
+math.sin(math.pi/2)    # 1.0
+math.cos(math.pi)      # -1.0  
+math.tan(math.pi/4)    # 1.0
+math.degrees(math.pi)  # 180.0 (радианы в градусы)
+math.radians(180)      # 3.141... (градусы в радианы)
+```
+
+### Константы:
+```python
+math.pi        # 3.141592653589793
+math.e         # 2.718281828459045
+math.tau       # 6.283185307179586 (2π)
+math.inf       # бесконечность
+math.nan       # не число
+```
+
+## 🔄 **Преобразования**
+```python
+int(3.14)      # 3
+float(5)       # 5.0
+complex(2, 3)  # (2+3j)
+hex(255)       # '0xff'
+bin(10)        # '0b1010'
+oct(8)         # '0o10'
+```
+
+## 🎲 **Случайные числа (random)**
+```python
+random.random()           # 0.0-1.0
+random.uniform(1, 10)     # float между 1 и 10
+random.randint(1, 6)      # int между 1 и 6 (включительно)
+random.randrange(0, 100, 5)  # 0,5,10,...,95
+
+# Выбор из последовательности
+random.choice(['a', 'b', 'c'])
+random.choices([1,2,3], k=2)  # [2,1] (с повторениями)
+random.sample([1,2,3,4], k=2) # [3,1] (без повторений)
+
+# Перемешивание
+items = [1,2,3,4,5]
+random.shuffle(items)     # [3,1,5,2,4]
+```
+
+## 📊 **Статистика (statistics)**
+```python
+data = [1, 2, 3, 4, 5]
+
+statistics.mean(data)     # 3.0 (среднее)
+statistics.median(data)   # 3.0 (медиана)
+statistics.mode([1,1,2,3]) # 1 (мода)
+statistics.stdev(data)    # 1.58 (стандартное отклонение)
+statistics.variance(data) # 2.5 (дисперсия)
+```
+
+## 🧩 **Полезные математические функции**
+
+### Проверки:
+```python
+math.isfinite(5.0)       # True
+math.isinf(float('inf')) # True  
+math.isnan(float('nan')) # True
+
+# Проверка четности
+def is_even(n): return n % 2 == 0
+def is_odd(n): return n % 2 != 0
+
+# Простое число
+def is_prime(n):
+    if n < 2: return False
+    for i in range(2, int(math.sqrt(n)) + 1):
+        if n % i == 0: return False
+    return True
+```
+
+### Факториал и комбинаторика:
+```python
+math.factorial(5)        # 120 (5!)
+math.comb(5, 2)          # 10 (C⁵₂)
+math.perm(5, 2)          # 20 (P⁵₂)
+math.gcd(48, 18)         # 6 (НОД)
+math.lcm(12, 18)         # 36 (НОК)
+```
+
+## 📈 **NumPy основы**
+```python
+import numpy as np
+
+# Создание массивов
+arr = np.array([1, 2, 3, 4, 5])
+zeros = np.zeros(5)          # [0., 0., 0., 0., 0.]
+ones = np.ones((2, 3))       # [[1., 1., 1.], [1., 1., 1.]]
+range_arr = np.arange(0, 10, 2)  # [0, 2, 4, 6, 8]
+
+# Операции
+arr.sum()                   # 15
+arr.mean()                  # 3.0
+arr.max()                   # 5
+arr.min()                   # 1
+np.std(arr)                 # 1.414 (стандартное отклонение)
+```
+
+## 🎪 **Продвинутая математика**
+
+### Системы счисления:
+```python
+# Из десятичной в другие
+format(255, 'b')    # '11111111' (бинарная)
+format(255, 'x')    # 'ff' (шестнадцатеричная)
+format(255, 'o')    # '377' (восьмеричная)
+
+# Из других в десятичную
+int('11111111', 2)  # 255
+int('ff', 16)       # 255
+int('377', 8)       # 255
+```
+
+### Финансовые вычисления:
+```python
+# Сложный процент
+def compound_interest(principal, rate, years):
+    return principal * (1 + rate/100) ** years
+
+# Ежемесячный платеж по кредиту
+def monthly_payment(principal, annual_rate, years):
+    monthly_rate = annual_rate / 12 / 100
+    months = years * 12
+    return principal * monthly_rate * (1 + monthly_rate)**months / ((1 + monthly_rate)**months - 1)
+```
+
+## 🧮 **Практические рецепты**
+
+### Генератор математических примеров:
+```python
+def math_quiz(questions=5):
+    for _ in range(questions):
+        a, b = random.randint(1, 10), random.randint(1, 10)
+        op = random.choice(['+', '-', '*'])
+        expression = f"{a} {op} {b}"
+        answer = eval(expression)
+        user_answer = int(input(f"{expression} = "))
+        print("✅ Верно!" if user_answer == answer else f"❌ Неверно! Правильно: {answer}")
+
+# math_quiz()
+```
+
+### Конвертер величин:
+```python
+def convert_temperature(value, from_unit, to_unit):
+    conversions = {
+        ('C', 'F'): lambda x: (x * 9/5) + 32,
+        ('F', 'C'): lambda x: (x - 32) * 5/9,
+        ('C', 'K'): lambda x: x + 273.15,
+        ('K', 'C'): lambda x: x - 273.15,
+    }
+    return conversions[(from_unit, to_unit)](value)
+
+print(convert_temperature(100, 'C', 'F'))  # 212.0
+```
+
+### Решение квадратного уравнения:
+```python
+def solve_quadratic(a, b, c):
+    discriminant = b**2 - 4*a*c
+    if discriminant < 0:
+        return "Нет действительных корней"
+    elif discriminant == 0:
+        x = -b / (2*a)
+        return f"Один корень: x = {x}"
+    else:
+        x1 = (-b + math.sqrt(discriminant)) / (2*a)
+        x2 = (-b - math.sqrt(discriminant)) / (2*a)
+        return f"Два корня: x1 = {x1:.2f}, x2 = {x2:.2f}"
+
+print(solve_quadratic(1, -3, 2))  # x² - 3x + 2 = 0
+```
+
+## ⚡ **Быстрые трюки**
+```python
+# Обмен значений без временной переменной
+a, b = b, a
+
+# Проверка на палиндром (число)
+def is_palindrome(n):
+    return str(n) == str(n)[::-1]
+
+# Сумма цифр числа
+def sum_of_digits(n):
+    return sum(int(d) for d in str(n))
+
+# Генерация таблицы умножения
+for i in range(1, 6):
+    for j in range(1, 6):
+        print(f"{i}×{j}={i*j:2}", end="  ")
+    print()
+```

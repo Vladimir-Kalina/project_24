@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Диаграмма собеседования</title>
+    <script type="module">
+        import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+        mermaid.initialize({ startOnLoad: true });
+    </script>
+</head>
+<body>
+    <pre class="mermaid">
+        flowchart TD
+            A[HR Загружает вакансию и резюме] --> B[Подготовка контекста для GPT-4]
+            B --> C[Настройка сценария собеседования]
+
+            subgraph Initialization [Инициализация собеседования]
+                D[Кандидат получает SMS с ссылкой] --> E[Кандидат нажимает ссылку<br>инициирующую звонок]
+                E --> F[Voximplant/Zadarma<br>звонит кандидату]
+                F --> G[Проигрывание приветствия<br>через TTS]
+                G --> H[Запись первого ответа кандидата]
+            end
+
+            H --> I
+
+            subgraph CoreLoop [Цикл обработки диалога]
+                I[Отправка аудио ответа<br>на бэкенд] --> J[Преобразование аудио в текст<br> через OpenAI Whisper]
+                J --> K[Формирование запроса к GPT-4 Turbo<br> с полной историей диалога]
+                K --> L[GPT-4 анализирует контекст<br> и генерирует следующий вопрос]
+                L --> M[Преобразование текста вопроса<br> в речь через TTS Yandex/Silero]
+                M --> N[Проигрывание аудио вопроса<br> кандидату]
+                N --> O[Запись нового ответа кандидата]
+                O --> I
+            end
+
+            L -- После финального вопроса<br>цикл прерывается --> P
+
+            subgraph Finalization [Завершение собеседования и отчет]
+                P[Генерация финального отчета GPT-4] --> Q[Сохранение расшифровки<br>и отчета в БД]
+                Q --> R[Отправка отчета HR<br>на почту/в интерфейс]
+                R --> S[Кандидату автоматически<br>отправляется фидбэк]
+            end
+
+            C --> Initialization
+    </pre>
+</body>
+</html>

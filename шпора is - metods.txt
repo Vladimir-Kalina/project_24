@@ -1,0 +1,73 @@
+Строковые методы проверки (is-методы)
+
+Все эти методы возвращают True или False и не изменяют исходную строку.
+
+### 🔤 Базовые проверки символов
+# isalpha() - только буквы (любого языка)
+"Hello".isalpha()        # True
+"Hello123".isalpha()     # False
+"Привет".isalpha()       # True
+
+# isdigit() / isnumeric() - только цифры
+"123".isdigit()          # True
+"①②③".isdigit()         # False
+"①②③".isnumeric()       # True (включает специальные числовые символы)
+"½".isnumeric()          # True
+
+*float
+def is_float(value):
+    try:
+        float(value)
+        return True
+    except ValueError:
+        return False
+
+# isdecimal() - только десятичные цифры (самая строгая проверка)
+"123".isdecimal()        # True
+"①②③".isdecimal()       # False
+"½".isdecimal()          # False
+
+# isalnum() - буквы ИЛИ цифры
+"Hello123".isalnum()     # True
+"Hello!".isalnum()       # False
+
+### 💻 Технические проверки
+# isascii() - только ASCII символы (0-127)
+"Hello".isascii()        # True
+"Привет".isascii()       # False
+" café ".isascii()       # False (из-за é)
+
+# isidentifier() - допустимый идентификатор Python
+"variable_name".isidentifier()   # True
+"123variable".isidentifier()     # False
+"class".isidentifier()           # True (но это ключевое слово!)
+
+# isprintable() - все символы можно напечатать
+"Hello".isprintable()            # True
+"Hello\n".isprintable()          # False (перенос строки)
+"Hello\t".isprintable()          # False (табуляция)
+
+### 🎯 Проверки регистра
+# islower() - все буквы в нижнем регистре
+"hello".islower()        # True
+"Hello".islower()        # False
+"hello123".islower()     # True (цифры игнорируются)
+"123".islower()          # True (нет букв - считается True)
+
+# isupper() - все буквы в верхнем регистре
+"HELLO".isupper()        # True
+"Hello".isupper()        # False
+
+# istitle() - каждое слово с заглавной буквы
+"Hello World".istitle()  # True
+"Hello world".istitle()  # False
+"This Is Title".istitle() # True
+
+### 🎪 Особый случай: isspace()
+
+```python
+# isspace() - только пробельные символы
+"   ".isspace()          # True
+"\t\n".isspace()         # True
+"hello".isspace()        # False
+"  hello  ".isspace()    # False

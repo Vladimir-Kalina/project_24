@@ -1,0 +1,294 @@
+Отличная идея! Вот comprehensive шпаргалка по регулярным выражениям в Python:
+
+# 🔍 ШПАРГАЛКА REGEX (РЕГУЛЯРНЫЕ ВЫРАЖЕНИЯ)
+
+## 📥 **Импорт и базовое использование**
+```python
+import re
+
+# Основные функции
+pattern = r"выражение"
+text = "текст для поиска"
+
+re.search(pattern, text)     # Найти первое совпадение
+re.findall(pattern, text)    # Найти все совпадения
+re.finditer(pattern, text)   # Итератор совпадений
+re.sub(pattern, repl, text)  # Заменить совпадения
+re.split(pattern, text)      # Разделить по шаблону
+```
+re.match(pattern, string, flags=0)
+Ищет совпадение с НАЧАЛА строки
+Возвращает: Match объект если найдено, None если нет
+Работает только с начала строки!
+
+## 🔤 **БАЗОВЫЕ СИМВОЛЫ**
+
+### Спецсимволы:
+```python
+.       # Любой символ (кроме переноса строки)
+\d      # Цифра [0-9]
+\D      # Не цифра [^0-9]
+\w      # Буква, цифра или _ [a-zA-Z0-9_]
+\W      # Не буква/цифра/_
+\s      # Пробельный символ [ \t\n\r\f\v]
+\S      # Не пробельный символ
+```
+
+### Квантификаторы (повторы):
+```python
+*       # 0 или более раз
++       # 1 или более раз
+?       # 0 или 1 раз
+{n}     # Ровно n раз
+{n,}    # n или более раз
+{n,m}   # От n до m раз
+```
+
+### Позиция:
+```python
+^       # Начало строки
+$       # Конец строки
+\b      # Граница слова
+\B      # Не граница слова
+```
+
+## 🎯 **ГРУППЫ И КЛАССЫ**
+
+### Классы символов:
+```python
+[abc]       # a, b или c
+[^abc]      # Любой символ, кроме a, b, c
+[a-z]       # Любая строчная буква
+[A-Z]       # Любая заглавная буква
+[0-9]       # Любая цифра
+[a-zA-Z]    # Любая буква
+[0-9a-fA-F] # Шестнадцатеричная цифра
+```
+
+### Группировка:
+```python
+(expr)      # Захватывающая группа
+(?:expr)    # Не захватывающая группа
+(?P<name>expr) # Именованная группа
+```
+
+### Жадность:
+```python
+*?      # Нежадный 0 или более
++?      # Нежадный 1 или более  
+??      # Нежадный 0 или 1
+{n,}?   # Нежадный n или более
+```
+
+## 🚀 **ПРАКТИЧЕСКИЕ ПРИМЕРЫ**
+
+### Поиск email:
+```python
+pattern = r'\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Z|a-z]{2,}\b'
+emails = re.findall(pattern, text)
+```
+
+### Поиск телефонов:
+```python
+pattern = r'(\+7|8)[\s-]?\(?\d{3}\)?[\s-]?\d{3}[\s-]?\d{2}[\s-]?\d{2}'
+phones = re.findall(pattern, text)
+```
+
+### Поиск URL:
+```python
+pattern = r'https?://(?:[-\w.]|(?:%[\da-fA-F]{2}))+'
+urls = re.findall(pattern, text)
+```
+
+## 📝 **МЕТОДЫ RE**
+
+### search() - найти первое совпадение:
+```python
+text = "Мой телефон: +7-123-456-78-90"
+pattern = r'\+\d[\d\s-]+'
+
+match = re.search(pattern, text)
+if match:
+    print(match.group())    # +7-123-456-78-90
+    print(match.start())    # 12 (позиция начала)
+    print(match.end())      # 29 (позиция конца)
+```
+
+### findall() - найти все совпадения:
+```python
+text = "Цены: $100, $200, $300"
+pattern = r'\$\d+'
+
+prices = re.findall(pattern, text)
+print(prices)  # ['$100', '$200', '$300']
+```
+
+### finditer() - итератор совпадений:
+```python
+text = "Python 3.9, Python 3.10, Python 3.11"
+pattern = r'Python\s(\d+\.\d+)'
+
+for match in re.finditer(pattern, text):
+    print(f"Версия: {match.group(1)} на позиции {match.start()}")
+# Версия: 3.9 на позиции 0
+# Версия: 3.10 на позиции 11
+# Версия: 3.11 на позиции 24
+```
+
+### sub() - замена:
+```python
+text = "Сегодня 15.01.2024"
+pattern = r'(\d{2})\.(\d{2})\.(\d{4})'
+
+# Замена формата даты
+result = re.sub(pattern, r'\3-\2-\1', text)
+print(result)  # Сегодня 2024-01-15
+
+# Замена с функцией
+def replace_date(match):
+    return f"{match.group(3)}-{match.group(2)}-{match.group(1)}"
+
+result = re.sub(pattern, replace_date, text)
+```
+
+### split() - разделение:
+```python
+text = "яблоко,апельсин;банан:груша"
+pattern = r'[,;:]'
+
+fruits = re.split(pattern, text)
+print(fruits)  # ['яблоко', 'апельсин', 'банан', 'груша']
+```
+
+## 🎛️ **ФЛАГИ КОМПИЛЯЦИИ**
+
+```python
+re.IGNORECASE  # Игнорировать регистр (re.I)
+re.MULTILINE   # Многострочный режим (re.M)
+re.DOTALL      # Точка включает перенос строки (re.S)
+re.ASCII       # Только ASCII символы
+re.VERBOSE     # Игнорировать пробелы и комментарии (re.X)
+
+# Использование
+pattern = re.compile(r'python', re.IGNORECASE)
+matches = pattern.findall("Python python PYTHON")
+```
+
+## 🔧 **ПРОДВИНУТЫЕ ТЕХНИКИ**
+
+### Обратные ссылки:
+```python
+# Поиск повторяющихся слов
+text = "the the cat sat on the the mat"
+pattern = r'\b(\w+)\s+\1\b'
+
+duplicates = re.findall(pattern, text)
+print(duplicates)  # ['the']
+```
+
+### Условные выражения:
+```python
+# Проверка сложности пароля
+pattern = r'^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$'
+```
+
+### Именованные группы:
+```python
+text = "Иван Иванов: 30 лет"
+pattern = r'(?P<name>\w+\s\w+):\s(?P<age>\d+)\sлет'
+
+match = re.search(pattern, text)
+if match:
+    print(match.group('name'))  # Иван Иванов
+    print(match.group('age'))   # 30
+```
+
+🛠️ ЧАСТО ИСПОЛЬЗУЕМЫЕ ШАБЛОНЫ
+
+### Валидация email:
+```python
+pattern = r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$'
+```
+
+### Валидация IP-адреса:
+```python
+pattern = r'^((25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$'
+```
+
+### Поиск хештегов:
+```python
+pattern = r'#\w+'
+```
+
+### Поиск денежных сумм:
+```python
+pattern = r'\$\d{1,3}(?:,\d{3})*(?:\.\d{2})?'
+```
+
+## 🎪 **ПОЛЕЗНЫЕ ФУНКЦИИ**
+
+### Компиляция шаблонов (для многократного использования):
+```python
+# Компилируем один раз, используем много раз
+email_pattern = re.compile(r'\b[\w.-]+@[\w.-]+\.\w+\b')
+
+# Быстрый поиск
+emails = email_pattern.findall(text)
+```
+
+### Экранирование спецсимволов:
+```python
+special_text = "Текст с . * + ? ^ $ { } ( ) | [ ] \\"
+escaped = re.escape(special_text)
+print(escaped)  # Текст с \. \* \+ \? \^ \$ \{ \} \( \) \| \[ \] \\
+```
+
+## 🧪 **ОТЛАДКА И ТЕСТИРОВАНИЕ**
+
+### Функция для тестирования regex:
+```python
+def test_regex(pattern, test_cases):
+    """Тестирует regex на нескольких примерах"""
+    compiled = re.compile(pattern)
+    
+    for test in test_cases:
+        match = compiled.search(test)
+        result = "✅" if match else "❌"
+        print(f"{result} {test}")
+
+# Пример использования
+test_cases = [
+    "test@example.com",
+    "invalid-email", 
+    "user@domain.org"
+]
+test_regex(r'\b[\w.-]+@[\w.-]+\.\w+\b', test_cases)
+```
+
+## ⚡ **БЫСТРЫЕ РЕЦЕПТЫ**
+
+### Извлечение всех чисел из текста:
+```python
+text = "Цены: 100 руб, 200 руб, 300.50 руб"
+numbers = re.findall(r'\d+\.?\d*', text)
+print(numbers)  # ['100', '200', '300.50']
+```
+
+### Удаление HTML тегов:
+```python
+html = "<div>Текст <b>жирный</b> и <i>курсив</i></div>"
+clean = re.sub(r'<[^>]+>', '', html)
+print(clean)  # Текст жирный и курсив
+```
+
+### Разбор логов:
+```python
+log = "2024-01-15 14:30:25 ERROR Database connection failed"
+pattern = r'(\d{4}-\d{2}-\d{2}) (\d{2}:\d{2}:\d{2}) (\w+) (.+)'
+
+match = re.match(pattern, log)
+if match:
+    date, time, level, message = match.groups()
+    print(f"Дата: {date}, Уровень: {level}, Сообщение: {message}")
+```
+🚀

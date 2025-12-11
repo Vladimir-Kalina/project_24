@@ -1,0 +1,226 @@
+🗓️ ШПАРГАЛКА DATETIME
+
+📥 Импорт и основные классы
+python
+from datetime import datetime, date, time, timedelta, timezone
+import pytz  # для работы с часовыми поясами (pip install pytz)
+
+🆕 Создание объектов
+Текущая дата и время
+python
+now = datetime.now()          # 2024-01-15 14:30:25.123456
+today = date.today()          # 2024-01-15
+current_time = datetime.now().time()  # 14:30:25.123456
+Конкретная дата/время
+python
+# Дата
+d = date(2024, 1, 15)        # 2024-01-15
+
+# Время
+t = time(14, 30, 45)         # 14:30:45
+
+# Дата и время
+dt = datetime(2024, 1, 15, 14, 30, 45)  # 2024-01-15 14:30:45
+
+# Из строки
+dt = datetime.strptime("2024-01-15 14:30", "%Y-%m-%d %H:%M")
+
+🔄 Форматирование (strftime)
+Основные спецификаторы:
+python
+dt = datetime(2024, 1, 15, 14, 30, 45)
+
+print(dt.strftime("%Y-%m-%d"))           # 2024-01-15
+print(dt.strftime("%d/%m/%Y"))           # 15/01/2024
+print(dt.strftime("%H:%M:%S"))           # 14:30:45
+print(dt.strftime("%A, %d %B %Y"))       # Monday, 15 January 2024
+print(dt.strftime("%I:%M %p"))           # 02:30 PM
+
+
+Полная таблица форматов:
+Код	Значение	Пример
+%Y	Год 4 цифры	        2024
+%y	Год 2 цифры	        24
+%m	Месяц (01-12)   	01
+%B	Полное название	    January
+%b	Сокращение	        Jan
+%d	День (01-31)	    15
+%A	День недели	        Monday
+%a	Сокращение дня	    Mon
+%H	Час (00-23)	        14
+%I	Час (01-12)	        02
+%M	Минуты (00-59)	    30
+%S	Секунды (00-59)	    45
+%p	AM/PM	            PM
+%f	Микросекунды	    123456
+
+
+📖 Парсинг (strptime)
+python
+# Из строки в datetime
+dt = datetime.strptime("2024-01-15", "%Y-%m-%d")
+dt = datetime.strptime("15/01/24 14:30", "%d/%m/%y %H:%M")
+dt = datetime.strptime("January 15, 2024", "%B %d, %Y")
+
+
+🔍 Атрибуты и методы
+Получение компонентов:
+python
+dt = datetime(2024, 1, 15, 14, 30, 45)
+
+dt.year          # 2024
+dt.month         # 1
+dt.day           # 15
+dt.hour          # 14
+dt.minute        # 30
+dt.second        # 45
+dt.microsecond   # 0
+dt.weekday()     # 0 (понедельник, 0-6)
+dt.isoweekday()  # 1 (понедельник, 1-7)
+Проверки:
+python
+d = date(2024, 1, 15)
+d.weekday()      # День недели (0-6)
+d.isoweekday()   # День недели (1-7)
+d.isoformat()    # '2024-01-15'
+d.strftime("%A") # 'Monday'
+
+
+➕➖ Арифметика с датами (timedelta)
+Создание интервалов:
+python
+from datetime import timedelta
+
+delta = timedelta(
+    days=5,
+    hours=3,
+    minutes=30,
+    seconds=45,
+    weeks=2
+)
+Операции:
+python
+dt = datetime(2024, 1, 15)
+
+# Сложение/вычитание
+tomorrow = dt + timedelta(days=1)
+yesterday = dt - timedelta(days=1)
+next_week = dt + timedelta(weeks=1)
+
+# Разница между датами
+diff = datetime(2024, 1, 20) - datetime(2024, 1, 15)
+print(diff.days)  # 5
+
+
+🌐 Часовые пояса
+Работа с UTC:
+python
+from datetime import timezone
+
+# Текущее время в UTC
+utc_now = datetime.now(timezone.utc)
+
+# Создание с часовым поясом
+dt_utc = datetime(2024, 1, 15, tzinfo=timezone.utc)
+С библиотекой pytz:
+python
+import pytz
+
+# Доступные пояса
+print(pytz.all_timezones)
+
+# Конвертация
+utc = pytz.UTC
+moscow_tz = pytz.timezone('Europe/Moscow')
+
+dt_utc = datetime.now(utc)
+dt_moscow = dt_utc.astimezone(moscow_tz)
+
+
+
+
+📊 Сравнение дат
+python
+d1 = datetime(2024, 1, 15)
+d2 = datetime(2024, 1, 20)
+
+d1 < d2          # True
+d1 == d2         # False
+d1 >= d2         # False
+
+# Сортировка
+dates = [d2, d1]
+sorted_dates = sorted(dates)  # [d1, d2]
+
+
+🎯 Полезные методы
+Проверка корректности даты:
+python
+from datetime import datetime
+
+try:
+    datetime(2024, 2, 30)  # Неправильная дата
+except ValueError as e:
+    print("Некорректная дата:", e)
+    
+Начало/конец периода:
+python
+dt = datetime(2024, 1, 15, 14, 30, 45)
+
+# Замена компонентов
+new_dt = dt.replace(hour=0, minute=0, second=0, microsecond=0)
+
+# Или так
+start_of_day = datetime(dt.year, dt.month, dt.day)
+end_of_day = datetime(dt.year, dt.month, dt.day, 23, 59, 59, 999999)
+Unix timestamp:
+python
+dt = datetime.now()
+
+# В timestamp
+timestamp = dt.timestamp()        # 1705325425.123456
+
+# Из timestamp
+dt_from_ts = datetime.fromtimestamp(1705325425)
+
+
+
+
+
+
+
+
+
+
+🚀 Быстрые рецепты
+
+Возраст человека:
+python
+def calculate_age(birth_date):
+    today = date.today()
+    age = today.year - birth_date.year
+    if today.month < birth_date.month or (today.month == birth_date.month and today.day < birth_date.day):
+        age -= 1
+    return age
+
+birthday = date(1990, 5, 15)
+print(calculate_age(birthday))  # 33
+
+Дни до события:
+python
+def days_until_event(event_date):
+    return (event_date - date.today()).days
+
+event = date(2024, 12, 31)
+print(f"До Нового года: {days_until_event(event)} дней")
+
+Рабочие дни:
+python
+def add_work_days(start_date, days_to_add):
+    current = start_date
+    added_days = 0
+    while added_days < days_to_add:
+        current += timedelta(days=1)
+        if current.weekday() < 5:  # Пн-Пт
+            added_days += 1
+    return current
